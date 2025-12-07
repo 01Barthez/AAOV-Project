@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 280 65% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 280 65% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    --user1: 199 89% 48%;
+    --user1-glow: 199 89% 60%;
+    --user1-bg: 199 89% 12%;
+
+    --user2: 280 65% 60%;
+    --user2-glow: 280 65% 70%;
+    --user2-bg: 280 65% 12%;
+
+    --org: 45 93% 47%;
+    --org-glow: 45 93% 57%;
+
+    --gradient-user1: linear-gradient(135deg, hsl(199 89% 48%), hsl(199 89% 38%));
+    --gradient-user2: linear-gradient(135deg, hsl(280 65% 60%), hsl(280 65% 50%));
+    --gradient-org: linear-gradient(135deg, hsl(45 93% 47%), hsl(35 93% 47%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+
+    --shadow-user1: 0 4px 20px hsl(199 89% 48% / 0.3);
+    --shadow-user2: 0 4px 20px hsl(280 65% 60% / 0.3);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-user1 {
+    background: linear-gradient(135deg, hsl(var(--user1-bg) / 0.3), transparent);
+    @apply backdrop-blur-xl border border-primary/20;
+  }
+
+  .glass-user2 {
+    background: linear-gradient(135deg, hsl(var(--user2-bg) / 0.3), transparent);
+    @apply backdrop-blur-xl border border-secondary/20;
+  }
+
+  .glow-user1 {
+    box-shadow: 0 0 20px hsl(var(--user1) / 0.4), 0 0 40px hsl(var(--user1) / 0.2);
+  }
+
+  .glow-user2 {
+    box-shadow: 0 0 20px hsl(var(--user2) / 0.4), 0 0 40px hsl(var(--user2) / 0.2);
+  }
+
+  .text-gradient-user1 {
+    @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-user2 {
+    @apply bg-gradient-to-r from-secondary to-secondary/70 bg-clip-text text-transparent;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
